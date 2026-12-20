@@ -4,16 +4,6 @@
   document.documentElement.classList.add(still ? 'no-motion' : 'is-wiping');
 })();
 
-// Sections and headings ease in as they arrive
-(function () {
-  var els = document.querySelectorAll('.reveal, .shine');
-  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { threshold: 0.15 });
-  els.forEach(function (el) { io.observe(el); });
-})();
-
 // Service explorer: tabs, plus the cards above jump straight to their tab
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.x-tab'));
