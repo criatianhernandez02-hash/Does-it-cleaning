@@ -54,22 +54,26 @@
   var form = document.getElementById('quote-form');
   if (!form) return;
   var note = document.getElementById('form-note');
+  // Each field that must be filled has its own message underneath, tied to it for screen readers.
+  var need = [['q-name', 'Please add your name.'], ['q-phone', 'Please add a phone number so we can reach you.']].map(function (n) {
+    return { el: document.getElementById(n[0]), err: document.getElementById(n[0] + '-err'), say: n[1] };
+  });
+  function check(n) {
+    var ok = n.el.value.trim().length > 1;
+    n.el.classList.toggle('is-bad', !ok);
+    if (ok) n.el.removeAttribute('aria-invalid'); else n.el.setAttribute('aria-invalid', 'true');
+    n.err.textContent = ok ? '' : n.say;
+    return ok;
+  }
+  need.forEach(function (n) { n.el.addEventListener('input', function () { if (n.el.classList.contains('is-bad')) check(n); }); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var bad = [];
-    ['q-name', 'q-phone'].forEach(function (id) {
-      var el = document.getElementById(id);
-      var ok = el.value.trim().length > 1;
-      el.classList.toggle('is-bad', !ok);
-      if (!ok) bad.push(el);
-    });
+    var bad = need.filter(function (n) { return !check(n); });
     if (bad.length) {
-      note.className = 'form-note err';
-      note.textContent = 'Please add your name and a phone number so we can reach you.';
-      bad[0].focus();
+      note.textContent = '';
+      bad[0].el.focus();   // the field's own message is read out with it
       return;
     }
-    note.className = 'form-note';
     note.textContent = 'Concept only: nothing was sent. On the live site this goes straight to the owner.';
   });
 })();

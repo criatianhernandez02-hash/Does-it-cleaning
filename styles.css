@@ -37,9 +37,12 @@ a { color: inherit; }
 img { max-width: 100%; display: block; }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
 .muted { color: var(--muted); }
-.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: var(--navy); color: #fff; padding: 8px 12px; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }  /* blue on the light parts: gold there is only 2:1 */
+.hero :focus-visible, .section-navy :focus-visible, .site-footer :focus-visible, .mobile-bar :focus-visible { outline-color: var(--gold); }
+.mobile-bar .primary:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.quote-form :focus-visible { outline-color: var(--accent); }
 .icon { width: 20px; height: 20px; flex: none; }
 
 .demo-banner { position: sticky; top: 0; z-index: 40; height: 32px; line-height: 18px; padding: 7px 16px; background: var(--gold); color: #2a1c00; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -86,6 +89,11 @@ body:has(.demo-banner) .site-header { top: 32px; }
 .hero h1 { max-width: 17ch; text-wrap: balance; }
 .hero-sub { font-size: 1.18rem; max-width: 34em; margin: 22px 0 28px; color: rgb(255 255 255 / .9); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The AI label: beside the made picture, quiet but always readable */
+.ai-label { position: absolute; right: 20px; bottom: 18px; z-index: 1; margin: 0; padding: 6px 10px; border-radius: 5px; background: rgb(6 16 48 / .78); color: #f2f5fc; font-size: 14px; line-height: 1.35; }
+/* A link that opens another site carries a small corner arrow; screen readers hear where it goes */
+:root { --ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M3 1.6h7.4V9M10.4 1.6 1.4 10.6'/%3E%3C/svg%3E"); }
+.ext::after { content: ""; display: inline-block; width: .66em; height: .66em; margin-left: .45em; background: currentColor; -webkit-mask: var(--ext) center / contain no-repeat; mask: var(--ext) center / contain no-repeat; }
 .hero-hours { margin: 20px 0 0; font-size: 15px; color: rgb(255 255 255 / .8); }
 
 /* Sections */
@@ -130,6 +138,8 @@ body:has(.demo-banner) .site-header { top: 32px; }
 .tick { width: 26px; height: 26px; flex: none; padding: 5px; border-radius: 50%; background: var(--gold); color: #231700; stroke-width: 3; }
 @keyframes tick { to { opacity: 1; transform: none; } }
 
+.checks small { display: block; font-size: 14px; line-height: 1.35; color: rgb(255 255 255 / .8); }
+
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
 .steps li { padding: 28px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
@@ -141,28 +151,19 @@ body:has(.demo-banner) .site-header { top: 32px; }
 .area-list { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .area-list li { padding: 8px 16px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-weight: 600; color: var(--navy); }
 .review { margin: 0; padding: 32px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
-.stars { color: var(--gold); letter-spacing: 3px; font-size: 20px; margin-bottom: 10px; }
 .review blockquote { margin: 0 0 14px; font-size: 1.18rem; line-height: 1.5; color: var(--navy); }
 .review figcaption { color: var(--muted); font-weight: 600; }
 
-/* Google reviews */
-.g-head { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
-.g-badge { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; }
-.g-badge:hover { border-color: var(--accent); }
-.g-score { font: 800 2.4rem/1 Montserrat, "Montserrat Fallback", sans-serif; color: var(--navy); }
-.g-meta { display: grid; font-size: 14.5px; color: var(--muted); }
-.g-meta .stars { font-size: 16px; margin: 0; }
-.stars-partial { background: linear-gradient(90deg, var(--gold) var(--pct), #cbd3e1 var(--pct)); -webkit-background-clip: text; background-clip: text; color: transparent; width: max-content; }
-.g-topics { margin-bottom: 26px; }
-.g-topics li { background: var(--surface); font-size: 15px; }
+/* Reviews: a space kept for real ones. No names, stars or numbers until the owner and each customer say yes. */
+.g-head { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; }
+.g-head h2 { margin-bottom: 12px; }
+.g-lead { margin: 0; max-width: 34em; color: var(--muted); font-size: 1.1rem; }
+.g-badge { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; border: 2px solid var(--accent); border-radius: 8px; color: var(--accent); font: 700 15px Montserrat, "Montserrat Fallback", sans-serif; text-decoration: none; }
+.g-badge:hover { background: var(--accent); color: #fff; }
 .g-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.g-card { margin: 0; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 10px; }
-.g-card .stars { margin: 0; }
-.g-card blockquote { margin: 0; font: 600 1.12rem/1.4 Montserrat, "Montserrat Fallback", sans-serif; color: var(--navy); }
-.g-card p { margin: 0; color: var(--muted); font-size: 16px; }
-.g-card figcaption { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 14.5px; color: var(--navy); }
-.g-more { margin: 22px 0 0; font-size: 15.5px; }
-.g-more a { font-weight: 700; color: var(--accent); }
+.g-card { padding: 28px 26px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; }
+.g-icon { display: block; width: 40px; height: 40px; margin-bottom: 14px; color: var(--navy); }
+.g-card p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 
 /* Quote */
 .quote-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
@@ -175,11 +176,13 @@ body:has(.demo-banner) .site-header { top: 32px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 label { font: 700 13px Montserrat, "Montserrat Fallback", sans-serif; color: var(--navy); }
 .optional { font-weight: 500; color: var(--muted); text-transform: none; }
-input, select, textarea { font: 400 16px "Source Sans 3", "Source Sans Fallback", sans-serif; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+input, select, textarea { font: 400 16px "Source Sans 3", "Source Sans Fallback", sans-serif; padding: 12px 14px; border: 1.5px solid #7f8ca6; border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: 0; box-shadow: 0 0 0 3px rgb(31 94 234 / .18); }
 .is-bad { border-color: #c0392b; }
-.form-note { margin: 0; font-size: 15px; color: var(--muted); min-height: 1.4em; }
-.form-note.err { color: #a93226; }
+.form-note { margin: 0; font-size: 15px; color: var(--muted); }  /* never display:none while empty: it is read out when text arrives */
+.field-err { color: #a93226; font-size: 15px; font-weight: 600; }
+.field-err:empty { display: none; }
+.form-fine { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
 
 /* Footer */
 .site-footer { background: #06143a; color: rgb(255 255 255 / .8); padding: 42px 0; font-size: 15.5px; }
@@ -205,6 +208,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   .header-row { height: 66px; }
   .brand img { height: 46px; }
   .hero { min-height: 78vh; }
+  .ai-label { top: 14px; right: 20px; bottom: auto; left: auto; font-size: 13px; }  /* the top edge: the bottom of the picture is under the call bar */
   .hero-shade { background: linear-gradient(0deg, rgb(6 16 48 / .9) 0%, rgb(6 16 48 / .55) 60%, rgb(6 16 48 / .25) 100%); }
   .cards, .steps, .areas-grid, .quote-grid, .field-row, .g-cards { grid-template-columns: 1fr; }
   .areas-grid, .quote-grid { gap: 32px; }
