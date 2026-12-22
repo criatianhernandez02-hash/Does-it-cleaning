@@ -9,5 +9,6 @@ The review space stays empty until each customer's exact words, own yes and link
 The quote form does not send anything.
 
 Files: `index.html` (the page), `styles.css` (the look), `site.js` (wipe effect, service explorer, form),
-plus the logo and hero images. Everything sits at the top level on purpose, so GitHub's drag-and-drop
+plus the logo and hero images, and the two fonts with their licences
+(`montserrat-*`, `source-sans-3-*`), kept here so the page loads nothing from Google. Everything sits at the top level on purpose, so GitHub's drag-and-drop
 uploader cannot break the image paths. No build step and no server code.

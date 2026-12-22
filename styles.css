@@ -1,4 +1,7 @@
 /* Service-business template: light, navy and blue with a gold accent. Colours come from content.json. */
+/* The fonts live in this folder, so no visit is reported to Google. Licences: the *-OFL.txt files. */
+@font-face { font-family: "Montserrat"; src: url("montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 /* Stand-in faces sized to the two web fonts, so the page does not move when they arrive. They download nothing:
    each one resizes an Arial-type font already on the device (measured on this page's text, 2026-12-22). */
 @font-face {
@@ -41,7 +44,7 @@ img { max-width: 100%; display: block; }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: var(--navy); color: #fff; padding: 8px 12px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }  /* blue on the light parts: gold there is only 2:1 */
 .hero :focus-visible, .section-navy :focus-visible, .site-footer :focus-visible, .mobile-bar :focus-visible { outline-color: var(--gold); }
-.mobile-bar .primary:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.mobile-bar .primary:focus-visible { outline-color: #231700; outline-offset: -5px; }
 .quote-form :focus-visible { outline-color: var(--accent); }
 .icon { width: 20px; height: 20px; flex: none; }
 
